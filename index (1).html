@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | To-Do List</title>
+  <meta name="description" content="A simple to-do list that saves your tasks in your browser.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236366f1'/%3E%3Cpath d='M18 33l10 10 19-21' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1><span aria-hidden="true">✅</span> TaskFlow</h1>
+      <p>Plan your day, one task at a time.</p>
+      <p class="date" id="today"></p>
+    </header>
+
+    <!-- Task counts -->
+    <section class="stats" aria-label="Task summary">
+      <div class="stat"><span aria-hidden="true">📋</span><strong id="total-count">0</strong><span>Total</span></div>
+      <div class="stat done"><span aria-hidden="true">🎯</span><strong id="completed-count">0</strong><span>Completed</span></div>
+      <div class="stat pending"><span aria-hidden="true">⏳</span><strong id="pending-count">0</strong><span>Pending</span></div>
+    </section>
+
+    <section class="panel" aria-labelledby="tasks-heading">
+      <h2 class="sr-only" id="tasks-heading">Your tasks</h2>
+
+      <!-- A form lets both the Enter key and the Add button submit -->
+      <form id="task-form" class="task-form" novalidate>
+        <label class="sr-only" for="task-input">New task</label>
+        <input type="text" id="task-input" placeholder="What needs to be done?" maxlength="120" autocomplete="off" aria-describedby="error-message">
+        <button type="submit" class="add-btn"><span aria-hidden="true">＋</span> Add</button>
+      </form>
+      <p id="error-message" class="error" role="alert"></p>
+
+      <ul id="task-list" class="task-list"></ul>
+
+      <div id="empty-state" class="empty">
+        <span aria-hidden="true">🌤️</span>
+        <h3>No tasks yet</h3>
+        <p>You're all clear. Add your first task above.</p>
+      </div>
+    </section>
+
+    <footer>Tasks are saved in this browser only.</footer>
+  </main>
+
+  <noscript><p class="noscript">Please enable JavaScript to use this app.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
